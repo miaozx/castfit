@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF000000</color>
+    <color name="panel">#E60B0F14</color>
+    <color name="panel_stroke">#334FC3F7</color>
+    <color name="accent">#FF4FC3F7</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="chip_bg">#1AFFFFFF</color>
+    <color name="chip_stroke">#33FFFFFF</color>
+    <color name="chip_selected">#FF4FC3F7</color>
+    <color name="chip_text_selected">#FF07131A</color>
+    <color name="track_bg">#33FFFFFF</color>
+</resources>

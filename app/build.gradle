@@ -1,0 +1,88 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.mz.castfit'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.mz.castfit"
+        minSdk 21
+        targetSdk 34
+        versionCode 24
+        versionName "3.2-tv"
+        resValue "string", "tv_version", versionName
+    }
+
+    signingConfigs {
+        // Signed with the same key as the already-installed debug build so the
+        // release APK upgrades in place. Replace with a private release keystore
+        // before distributing (that requires uninstalling the current app first).
+        release {
+            storeFile file(System.getProperty("user.home") + "/.android/debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                    'META-INF/DEPENDENCIES',
+                    'META-INF/LICENSE',
+                    'META-INF/LICENSE.txt',
+                    'META-INF/NOTICE',
+                    'META-INF/NOTICE.txt',
+                    'META-INF/INDEX.LIST',
+                    'META-INF/*.SF',
+                    'META-INF/*.DSA',
+                    'META-INF/*.RSA'
+            ]
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.4"
+    testImplementation 'junit:junit:4.13.2'
+    // UPnP / DLNA stack (protocol + AVTransport / RenderingControl / ConnectionManager)
+    implementation('org.jupnp:org.jupnp:3.0.5')
+    implementation('org.jupnp:org.jupnp.support:3.0.5')
+    implementation('org.jupnp:org.jupnp.android:3.0.5') {
+        // The Android artifact's POM pulls the ancient com.google.android:android stub jar.
+        exclude group: 'com.google.android', module: 'android'
+    }
+
+    // jUPnP's Android configuration uses the Jetty transport.
+    implementation 'org.eclipse.jetty:jetty-server:9.3.30.v20211001'
+    implementation 'org.eclipse.jetty:jetty-servlet:9.3.30.v20211001'
+    implementation 'org.eclipse.jetty:jetty-client:9.3.30.v20211001'
+    implementation 'javax.servlet:javax.servlet-api:3.1.0'
+    implementation 'org.slf4j:slf4j-simple:2.0.13'
+
+    // Decoder / playback (reuse ExoPlayer)
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-dash:1.4.1'
+}

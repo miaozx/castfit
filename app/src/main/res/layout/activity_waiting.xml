@@ -1,0 +1,22 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:background="#08111C"
+    android:padding="24dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/app_name" android:textSize="36sp" android:textColor="@color/text_primary" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:text="@string/connect_hint"
+        android:textSize="18sp" android:textColor="@color/text_secondary" />
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="28dp" android:background="@drawable/bg_panel"
+        android:padding="24dp" android:minWidth="440dp" android:gravity="center" android:orientation="vertical">
+        <TextView android:id="@+id/receiver_status" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textSize="22sp" android:textColor="@color/accent" />
+        <TextView android:id="@+id/receiver_detail" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="12dp"
+            android:lineSpacingExtra="6dp" android:textSize="16sp" android:textColor="@color/text_primary" />
+    </LinearLayout>
+    <TextView android:id="@+id/receiver_footer" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginTop="28dp"
+        android:textSize="15sp" android:textColor="@color/text_secondary" />
+</LinearLayout>

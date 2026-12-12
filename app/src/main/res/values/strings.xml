@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">雨落投屏</string>
+    <string name="waiting">等待手机投屏…</string>
+    <string name="playing">正在播放</string>
+    <string name="paused">已暂停</string>
+    <string name="stopped">已停止</string>
+    <string name="no_media">未在播放</string>
+    <string name="error_prefix">播放出错</string>
+    <string name="time_zero">00:00</string>
+    <string name="size_label">尺寸</string>
+    <string name="badge_play">播放</string>
+    <string name="badge_pause">暂停</string>
+    <string name="back_again_to_home">再按一次停止投屏并返回首页</string>
+    <string name="accessibility_desc">收到手机投屏时，自动打开雨落投屏的播放画面。</string>
+    <string name="connect_hint">手机和电视连接同一局域网，在视频应用中点击投屏，选择「雨落投屏」</string>
+    <string name="receiver_footer">按返回键关闭此页，保留后台接收　·　v%1$s　·　Android %2$s</string>
+    <string name="receiver_detail">电视 IP　%1$s\n局域网搜索　%2$d 次　　已发回复　%3$d 条</string>
+    <string name="receiver_ready">等待手机投屏</string>
+    <string name="receiver_starting">正在启动接收服务…</string>
+    <string name="receiver_network">等待局域网连接，正在重试…</string>
+    <string name="receiver_failed">接收服务启动失败</string>
+    <string name="receiver_join">正在加入组播…</string>
+    <string name="receiver_retry">发现服务异常，正在重试…</string>
+</resources>
